@@ -1,0 +1,71 @@
+========== PRIMARY KEY VALIDATION ==========
+
+Customers | ['customer_id']
+Duplicate keys: 0
+Unique key: True
+--------------------------------------------------
+Orders | ['order_id']
+Duplicate keys: 0
+Unique key: True
+--------------------------------------------------
+Order Items | ['order_id', 'order_item_id']
+Duplicate keys: 0
+Unique key: True
+--------------------------------------------------
+Payments | ['order_id', 'payment_sequential']
+Duplicate keys: 0
+Unique key: True
+--------------------------------------------------
+Reviews | ['review_id']
+Duplicate keys: 814
+Unique key: False
+--------------------------------------------------
+Products | ['product_id']
+Duplicate keys: 0
+Unique key: True
+--------------------------------------------------
+Sellers | ['seller_id']
+Duplicate keys: 0
+Unique key: True
+--------------------------------------------------
+Translation | ['product_category_name']
+Duplicate keys: 0
+Unique key: True
+--------------------------------------------------
+
+========== RELATIONSHIP VALIDATION ==========
+
+Orders customer_id | ['customer_id']
+Duplicate keys: 0
+Unique key: True
+--------------------------------------------------
+Orders -> Customers
+Unmatched foreign keys: 0
+--------------------------------------------------
+Order Items -> Orders
+Unmatched foreign keys: 0
+--------------------------------------------------
+Order Items -> Products
+Unmatched foreign keys: 0
+--------------------------------------------------
+Order Items -> Sellers
+Unmatched foreign keys: 0
+--------------------------------------------------
+Payments -> Orders
+Unmatched foreign keys: 0
+--------------------------------------------------
+Reviews -> Orders
+Unmatched foreign keys: 0
+--------------------------------------------------
+Products -> Translation
+Unmatched foreign keys: 623
+--------------------------------------------------
+
+========== ADDITIONAL CHECKS ==========
+
+Unique customer IDs: 96096
+Repeated customer_unique_id records: 3345
+Orders with multiple reviews: 547
+Unique geolocation ZIP codes: 19015
+
+Validation completed!
