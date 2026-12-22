@@ -1,0 +1,46 @@
+-- Tables
+Dim_Date = ADDCOLUMNS(CALENDAR(DATE(2016,9,1),DATE(2018,10,31)),"YearMonth",FORMAT([Date],"yyyy-mm"))
+Dim_Category = DISTINCT(SELECTCOLUMNS(Fact_Items,"category",Fact_Items[product_category_name_english]))
+-- Relationships: Dim_Date[Date] 1→* Fact_Orders[purchase_date] | Fact_Orders[order_id] 1→* Fact_Items[order_id] (cross-filter BOTH)
+--                Dim_Category[category] 1→* Fact_Items[product_category_name_english]
+
+-- Core measures (same definitions as KPI_DEFINITIONS.md)
+Revenue        = CALCULATE(SUM(Fact_Items[price]), NOT Fact_Items[order_status] IN {"canceled","unavailable"})
+Orders         = CALCULATE(DISTINCTCOUNT(Fact_Items[order_id]), NOT Fact_Items[order_status] IN {"canceled","unavailable"})
+Customers      = CALCULATE(DISTINCTCOUNT(Fact_Items[customer_unique_id]), NOT Fact_Items[order_status] IN {"canceled","unavailable"})
+AOV            = DIVIDE([Revenue],[Orders])
+Avg Review     = AVERAGE(Fact_Orders[review_score])
+Reviewed Orders= COUNTROWS(FILTER(Fact_Orders, NOT ISBLANK(Fact_Orders[review_score])))
+Delivered Valid= CALCULATE(COUNTROWS(Fact_Orders), Fact_Orders[order_status]="delivered", NOT ISBLANK(Fact_Orders[delivery_days]))
+Avg Delivery Days = CALCULATE(AVERAGE(Fact_Orders[delivery_days]), Fact_Orders[order_status]="delivered")
+Late Rate      = DIVIDE(CALCULATE(COUNTROWS(Fact_Orders), Fact_Orders[order_status]="delivered", Fact_Orders[is_late]="True"), [Delivered Valid])
+On-time Rate   = 1 - [Late Rate]
+Cancel Rate    = DIVIDE(CALCULATE(COUNTROWS(Fact_Orders), Fact_Orders[order_status]="canceled"), COUNTROWS(Fact_Orders))
+Revenue MoM    = VAR p = CALCULATE([Revenue], DATEADD(Dim_Date[Date],-1,MONTH)) RETURN DIVIDE([Revenue]-p, p)
+
+-- HTML Content (Regular) measure — Executive Overview. Static HTML/CSS only, no <script>.
+HTML Overview =
+VAR T      = ADDCOLUMNS(VALUES(Dim_Date[YearMonth]), "@rev", [Revenue])
+VAR MaxRev = MAXX(T,[@rev])
+VAR Bars   = CONCATENATEX(T,
+    "<div title='" & [YearMonth] & ": R$ " & FORMAT([@rev],"#,0") & "' style='flex:1;margin:0 1px;background:#9b7fa6;border-radius:2px 2px 0 0;height:" & FORMAT(DIVIDE([@rev],MaxRev)*100,"0") & "%'></div>",
+    "", [YearMonth], ASC)
+VAR C      = ADDCOLUMNS(TOPN(8, VALUES(Dim_Category[category]), [Revenue], DESC), "@r", [Revenue])
+VAR MaxC   = MAXX(C,[@r])
+VAR CatRows= CONCATENATEX(C,
+    "<div style='display:flex;align-items:center;margin:4px 0;font-size:12px'><span style='width:38%;color:#7b7784'>" & SUBSTITUTE([category],"_"," ") &
+    "</span><div style='height:12px;border-radius:3px;background:#4f8f8b;width:" & FORMAT(DIVIDE([@r],MaxC)*50,"0") & "%'></div><span style='margin-left:6px'>R$ " & FORMAT([@r]/1000,"#,0") & "k</span></div>",
+    "", [@r], DESC)
+RETURN
+"<div style='font-family:Segoe UI,sans-serif;background:#f7f3ee;padding:14px;color:#2b2b33;box-sizing:border-box;width:100%;height:100%'>
+<div style='display:flex;flex-wrap:wrap;gap:10px'>
+ <div style='flex:1;min-width:120px;background:#fff;border-radius:12px;padding:12px'><div style='font-size:11px;color:#7b7784'>Revenue</div><div style='font-size:22px;font-weight:700'>R$ " & FORMAT([Revenue]/1000000,"0.00") & "M</div></div>
+ <div style='flex:1;min-width:120px;background:#fff;border-radius:12px;padding:12px'><div style='font-size:11px;color:#7b7784'>Orders</div><div style='font-size:22px;font-weight:700'>" & FORMAT([Orders],"#,0") & "</div></div>
+ <div style='flex:1;min-width:120px;background:#fff;border-radius:12px;padding:12px'><div style='font-size:11px;color:#7b7784'>Customers</div><div style='font-size:22px;font-weight:700'>" & FORMAT([Customers],"#,0") & "</div></div>
+ <div style='flex:1;min-width:120px;background:#fff;border-radius:12px;padding:12px'><div style='font-size:11px;color:#7b7784'>Avg order value</div><div style='font-size:22px;font-weight:700'>R$ " & FORMAT([AOV],"0") & "</div></div>
+ <div style='flex:1;min-width:120px;background:#fff;border-radius:12px;padding:12px'><div style='font-size:11px;color:#7b7784'>Avg review</div><div style='font-size:22px;font-weight:700'>" & FORMAT([Avg Review],"0.00") & " / 5</div></div>
+</div>
+<div style='display:flex;flex-wrap:wrap;gap:10px;margin-top:10px'>
+ <div style='flex:1;min-width:260px;background:#fff;border-radius:12px;padding:12px'><div style='font-size:13px;font-weight:600'>Monthly revenue</div><div style='display:flex;align-items:flex-end;height:150px;margin-top:8px'>" & Bars & "</div></div>
+ <div style='flex:1;min-width:260px;background:#fff;border-radius:12px;padding:12px'><div style='font-size:13px;font-weight:600'>Top 8 categories by revenue</div>" & CatRows & "</div>
+</div></div>"
