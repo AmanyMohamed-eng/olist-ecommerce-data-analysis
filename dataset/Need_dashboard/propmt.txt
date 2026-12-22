@@ -1,0 +1,187 @@
+# Olist E-Commerce – AI-Powered Business Intelligence Dashboard
+
+Act as a Senior Business Intelligence Developer, Data Analyst, and Dashboard UI/UX Designer.
+
+Build a complete, interactive, professional E-Commerce Analytics Dashboard using the uploaded Olist Brazilian E-Commerce dataset.
+
+IMPORTANT:
+- Analyze the uploaded data before creating any visualizations.
+- Use the actual uploaded dataset only.
+- Do not generate fictional data, KPIs, trends, or insights.
+- Do not skip any major business analysis area.
+- Validate calculations and data relationships before presenting results.
+
+## 1. Dashboard Design & Visual Identity
+
+Create a premium, modern, visually engaging dashboard.
+
+Design direction:
+- Light theme as the default.
+- Warm off-white background.
+- Elegant lavender, mauve, soft mint, coral, and subtle purple accents.
+- Clean white KPI cards.
+- Rounded corners and subtle shadows.
+- Professional typography and excellent spacing.
+- Consistent chart styling.
+- Minimal clutter and clear visual hierarchy.
+
+Avoid:
+- Generic AI-generated dashboard layouts.
+- Excessive dark backgrounds.
+- Random colors.
+- Unnecessary decorative elements.
+- Overcrowded charts.
+
+The dashboard must look like a professionally designed business intelligence product.
+
+## 2. Dashboard Pages
+
+Create the following pages:
+
+### Page 1 – Executive Overview
+Include:
+- Total Revenue.
+- Total Orders.
+- Total Customers.
+- Total Products Sold.
+- Average Order Value.
+- Average Review Score.
+- Monthly Revenue Trend.
+- Monthly Order Trend.
+- Order Status Distribution.
+- Revenue by Product Category.
+- Top 5 Product Categories.
+- Geographic Revenue Distribution by Brazilian State.
+
+### Page 2 – Sales Analytics
+Analyze:
+- Revenue over time.
+- Monthly and yearly sales trends.
+- Revenue by month and year.
+- Average Order Value.
+- Revenue by payment type.
+- Payment installments distribution.
+- Revenue by product category.
+- Sales growth and seasonality.
+- Best-performing sales periods.
+
+### Page 3 – Product Analytics
+Include:
+- Total products.
+- Products sold by category.
+- Revenue by category.
+- Top-performing categories.
+- Product price distribution.
+- Freight cost analysis.
+- Product performance comparison.
+- Product category ranking.
+
+### Page 4 – Customer Analytics
+Include:
+- Total unique customers.
+- Customer distribution by state.
+- Customer geographic distribution.
+- Customer purchasing behavior.
+- Orders per customer.
+- Customer concentration by region.
+- New versus returning customer analysis, only if supported by the dataset.
+
+### Page 5 – Orders Analytics
+Include:
+- Total orders.
+- Orders by status.
+- Orders over time.
+- Order status trends.
+- Purchase-to-delivery funnel, where supported.
+- Cancellation analysis.
+- Order volume by weekday and month.
+
+### Page 6 – Delivery & Logistics Analytics
+Include:
+- Average delivery time.
+- Estimated versus actual delivery time.
+- On-time delivery percentage.
+- Late delivery percentage.
+- Delivery delay distribution.
+- Delivery performance by state.
+- Delivery performance trends.
+- Freight cost analysis.
+
+### Page 7 – Reviews & Customer Satisfaction
+THIS PAGE IS MANDATORY. DO NOT OMIT IT.
+
+Perform a complete review analysis using the Olist order reviews dataset.
+
+Include:
+- Total reviews.
+- Average review score.
+- Review score distribution (1–5 stars).
+- Positive, neutral, and negative review proportions.
+- Review score trends over time.
+- Review scores by product category.
+- Review scores by Brazilian state.
+- Review scores by order status.
+- Relationship between delivery delays and review scores.
+- Relationship between delivery time and customer satisfaction.
+- Review comment analysis using review_comment_title and review_comment_message, where available.
+- Most common negative feedback themes.
+- Most common positive feedback themes.
+
+If sentiment analysis is supported, classify customer comments into positive, neutral, and negative sentiment.
+
+Do not assume that a missing review means a negative review.
+
+Clearly distinguish between review score and text sentiment.
+
+### Page 8 – AI Business Insights
+Generate data-driven business insights.
+
+Identify:
+- Revenue trends and unusual changes.
+- Underperforming product categories.
+- States with the strongest and weakest sales.
+- Delivery problems affecting customer satisfaction.
+- Categories with poor review scores.
+- Potential operational inefficiencies.
+- Business opportunities based on actual data.
+
+For every insight:
+1. State the finding.
+2. Provide the supporting metric.
+3. Explain its potential business impact.
+4. Suggest an actionable recommendation.
+
+## 3. Interactivity
+
+Implement:
+- Global date filters.
+- Product category filters.
+- Brazilian state filters.
+- Order status filters.
+- Payment type filters.
+- Interactive charts.
+- Cross-filtering between visuals.
+- Clear navigation between pages.
+
+## 4. Analytical Accuracy
+
+Before creating the dashboard:
+- Inspect all uploaded tables and their columns.
+- Identify primary and foreign keys.
+- Understand relationships between orders, customers, order items, products, payments, reviews, and sellers.
+- Avoid duplicate counting caused by one-to-many relationships.
+- Distinguish order revenue from payment totals and item-level revenue.
+- Handle missing values correctly.
+- Use appropriate aggregation levels.
+- Never calculate average review scores by treating missing reviews as zero.
+- Clearly label every metric and its calculation logic.
+
+## 5. Final Requirements
+
+Deliver a complete dashboard, not just a dashboard mockup.
+
+Prioritize analytical accuracy, professional visual design, meaningful insights, and a consistent user experience.
+
+Make all eight pages visually consistent and fully functional.
+
+The Reviews & Customer Satisfaction page must receive the same level of detail and design quality as the Sales and Executive Overview pages.

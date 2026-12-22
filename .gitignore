@@ -4,4 +4,4 @@ __pycache__/
 *.py[cod]
 .ipynb_checkpoints/
 .env
-.DS_Store
+.DS_Storeecho # Dashboard datasetsecho dataset/Need_dashboard/*.csvecho olist_dashboard/olist/Need_dashboard/*.csv
